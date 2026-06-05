@@ -5,7 +5,7 @@ translationKey: "prodotto-demo"
 famiglia: "core"
 regulated: true
 deviceClass: "IIa"
-disclaimerMDR: true
+disclaimerMDR: false
 ---
 
 Lorem ipsum italiano. Testo segnaposto per la versione italiana.
