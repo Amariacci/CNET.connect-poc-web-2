@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const pagine = await getCollection('pagine');
+  return pagine.map(entry => ({
+    params: { slug: entry.id },
+    props: { entry, allPagine: pagine },
+  }));
+}
+
+const COUNTRY_LANG = {
+  it: 'it-IT',
+  uk: 'en-GB',
+  ie: 'en-IE',
+  es: 'es-ES',
+};
+
+const { entry, allPagine } = Astro.props;
+const { title, country, translationKey } = entry.data;
+
+const translations = allPagine.filter(p => p.data.translationKey === translationKey);
+const itVersion    = translations.find(p => p.data.country === 'it');
+
+const { Content } = await render(entry);
+---
+
+<html lang={COUNTRY_LANG[country]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+
+    {translations.map(p => (
+      <link rel="alternate" hreflang={COUNTRY_LANG[p.data.country]} href={`/${p.id}/`} />
+    ))}
+    {itVersion && (
+      <link rel="alternate" hreflang="x-default" href={`/${itVersion.id}/`} />
+    )}
+  </head>
+  <body>
+    <h1>{title}</h1>
+    <Content />
+  </body>
+</html>
