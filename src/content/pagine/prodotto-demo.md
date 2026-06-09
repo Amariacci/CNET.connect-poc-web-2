@@ -8,4 +8,4 @@ deviceClass: "IIa"
 disclaimerMDR: true
 ---
 
-Lorem ipsum italiano. Testo segnaposto per la versione italiana.
+CNET Connect è un dispositivo medico di classe IIa progettato per l'integrazione dei dati clinici nelle strutture sanitarie italiane. Per le informazioni normative fare riferimento al disclaimer MDR riportato sopra.
